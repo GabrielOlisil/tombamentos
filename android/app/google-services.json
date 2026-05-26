@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "444574588981",
+    "project_id": "tombamentos-ifro",
+    "storage_bucket": "tombamentos-ifro.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:444574588981:android:230e3432bc0dd563a0917c",
+        "android_client_info": {
+          "package_name": "com.example.tombamentos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgr70F7xsJySdaVE0ulkdsYTDAmL4Kwb8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
