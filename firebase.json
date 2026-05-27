@@ -1,1 +1,36 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"tombamentos-ifro","appId":"1:444574588981:android:230e3432bc0dd563a0917c","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"tombamentos-ifro","configurations":{"android":"1:444574588981:android:230e3432bc0dd563a0917c","web":"1:444574588981:web:a2777a3ede7f7a49a0917c"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "tombamentos-ifro",
+          "appId": "1:444574588981:android:a0cdd478da4fde19a0917c",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "tombamentos-ifro",
+          "configurations": {
+            "android": "1:444574588981:android:a0cdd478da4fde19a0917c",
+            "web": "1:444574588981:web:a2777a3ede7f7a49a0917c"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

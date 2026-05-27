@@ -6,6 +6,7 @@ class TombamentoModel {
   String categoriaId;
   String ambienteId;
   DateTime? dataRegistro;
+  String? rfid;
 
   TombamentoModel({
     this.id,
@@ -13,6 +14,7 @@ class TombamentoModel {
     required this.categoriaId,
     required this.ambienteId,
     this.dataRegistro,
+    this.rfid,
   });
 
   Map<String, dynamic> toMap() {
@@ -21,6 +23,7 @@ class TombamentoModel {
       'categoriaId': categoriaId,
       'ambienteId': ambienteId,
       'dataRegistro': dataRegistro ?? FieldValue.serverTimestamp(),
+      'rfid': rfid,
     };
   }
 
@@ -33,6 +36,7 @@ class TombamentoModel {
       dataRegistro: map['dataRegistro'] != null 
           ? (map['dataRegistro'] as Timestamp).toDate() 
           : null,
+      rfid: map['rfid'],
     );
   }
 }

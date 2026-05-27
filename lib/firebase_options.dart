@@ -60,7 +60,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAgr70F7xsJySdaVE0ulkdsYTDAmL4Kwb8',
-    appId: '1:444574588981:android:230e3432bc0dd563a0917c',
+    appId: '1:444574588981:android:a0cdd478da4fde19a0917c',
     messagingSenderId: '444574588981',
     projectId: 'tombamentos-ifro',
     storageBucket: 'tombamentos-ifro.firebasestorage.app',

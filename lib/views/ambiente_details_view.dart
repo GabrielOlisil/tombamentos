@@ -19,6 +19,7 @@ class AmbienteDetailsView extends StatefulWidget {
 class _AmbienteDetailsViewState extends State<AmbienteDetailsView> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
+  final TextEditingController _rfidSearchController = TextEditingController();
   late final AmbienteDetailsController viewModel;
 
   @override
@@ -42,6 +43,7 @@ class _AmbienteDetailsViewState extends State<AmbienteDetailsView> {
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     _searchController.dispose();
+    _rfidSearchController.dispose();
     // Removemos o controller da memória ao sair da tela
     Get.delete<AmbienteDetailsController>(tag: widget.ambiente.id!);
     super.dispose();
@@ -58,6 +60,7 @@ class _AmbienteDetailsViewState extends State<AmbienteDetailsView> {
 
   void _showFormDialog([TombamentoModel? tombamento]) {
     final numTombamentoController = TextEditingController(text: tombamento?.numeroTombamento);
+    final rfidController = TextEditingController(text: tombamento?.rfid);
     // Usando uma variavel obs local apenas para o dialog
     var selectedCategoriaId = tombamento?.categoriaId.obs;
     final formKey = GlobalKey<FormState>();
@@ -75,6 +78,14 @@ class _AmbienteDetailsViewState extends State<AmbienteDetailsView> {
                 controller: numTombamentoController,
                 decoration: const InputDecoration(labelText: 'Número do Tombamento'),
                 validator: (value) => value!.isEmpty ? 'Campo obrigatório' : null,
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: rfidController,
+                decoration: const InputDecoration(
+                  labelText: 'RFID (Opcional)',
+                  prefixIcon: Icon(Icons.nfc),
+                ),
               ),
               const SizedBox(height: 16),
               Obx(() => DropdownButtonFormField<String>(
@@ -103,10 +114,11 @@ class _AmbienteDetailsViewState extends State<AmbienteDetailsView> {
       confirmTextColor: Colors.white,
       onConfirm: () async {
         if (formKey.currentState!.validate()) {
+          final rfidValue = rfidController.text.trim().isEmpty ? null : rfidController.text.trim();
           if (tombamento == null) {
-            await viewModel.addTombamento(numTombamentoController.text, selectedCategoriaId!.value!);
+            await viewModel.addTombamento(numTombamentoController.text, selectedCategoriaId!.value!, rfid: rfidValue);
           } else {
-            await viewModel.updateTombamento(tombamento, numTombamentoController.text, selectedCategoriaId!.value!);
+            await viewModel.updateTombamento(tombamento, numTombamentoController.text, selectedCategoriaId!.value!, novoRfid: rfidValue);
           }
           Get.back();
         }
@@ -131,22 +143,54 @@ class _AmbienteDetailsViewState extends State<AmbienteDetailsView> {
               color: Theme.of(context).cardTheme.color,
               child: Column(
                 children: [
-                  TextField(
-                    controller: _searchController,
-                    decoration: InputDecoration(
-                      labelText: 'Buscar por N. Tombamento',
-                      prefixIcon: const Icon(Icons.search),
-                      suffixIcon: IconButton(
-                        icon: const Icon(Icons.clear),
-                        onPressed: () {
-                          _searchController.clear();
-                          viewModel.setSearchQuery('');
-                        },
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _searchController,
+                          decoration: InputDecoration(
+                            labelText: 'N. Tombamento',
+                            prefixIcon: const Icon(Icons.search),
+                            suffixIcon: IconButton(
+                              icon: const Icon(Icons.clear),
+                              onPressed: () {
+                                _searchController.clear();
+                                viewModel.setSearchQuery('');
+                              },
+                            ),
+                          ),
+                          onChanged: (val) {
+                            if (val.isNotEmpty && _rfidSearchController.text.isNotEmpty) {
+                              _rfidSearchController.clear();
+                            }
+                            viewModel.setSearchQuery(val);
+                          },
+                        ),
                       ),
-                    ),
-                    onChanged: (val) {
-                      viewModel.setSearchQuery(val);
-                    },
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextField(
+                          controller: _rfidSearchController,
+                          decoration: InputDecoration(
+                            labelText: 'RFID',
+                            prefixIcon: const Icon(Icons.nfc),
+                            suffixIcon: IconButton(
+                              icon: const Icon(Icons.clear),
+                              onPressed: () {
+                                _rfidSearchController.clear();
+                                viewModel.setRfidQuery('');
+                              },
+                            ),
+                          ),
+                          onChanged: (val) {
+                            if (val.isNotEmpty && _searchController.text.isNotEmpty) {
+                              _searchController.clear();
+                            }
+                            viewModel.setRfidQuery(val);
+                          },
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
@@ -218,6 +262,19 @@ class _AmbienteDetailsViewState extends State<AmbienteDetailsView> {
                                         children: [
                                           const SizedBox(height: 4),
                                           Text('Categoria: ${_getNomeCategoria(tombamento.categoriaId)}'),
+                                          if (tombamento.rfid != null && tombamento.rfid!.isNotEmpty) ...[
+                                            const SizedBox(height: 2),
+                                            Row(
+                                              children: [
+                                                Icon(Icons.nfc, size: 14, color: Theme.of(context).primaryColor),
+                                                const SizedBox(width: 4),
+                                                Text(
+                                                  'RFID: ${tombamento.rfid}',
+                                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
                                           if (tombamento.dataRegistro != null)
                                             Text('Registrado em: ${DateFormat('dd/MM/yyyy HH:mm').format(tombamento.dataRegistro!)}', style: const TextStyle(fontSize: 12, color: Colors.grey)),
                                         ],

@@ -33,6 +33,7 @@ class TombamentoRepository {
     DocumentSnapshot? lastDocument,
     int limit = 15,
     String? searchQuery,
+    String? rfidQuery,
     String? categoriaId,
   }) {
     Query query = _collection.where('ambienteId', isEqualTo: ambienteId);
@@ -41,7 +42,12 @@ class TombamentoRepository {
       query = query.where('categoriaId', isEqualTo: categoriaId);
     }
 
-    if (searchQuery != null && searchQuery.isNotEmpty) {
+    if (rfidQuery != null && rfidQuery.isNotEmpty) {
+      // Filtragem por prefixo do RFID
+      query = query
+          .where('rfid', isGreaterThanOrEqualTo: rfidQuery)
+          .where('rfid', isLessThanOrEqualTo: '$rfidQuery\uf8ff');
+    } else if (searchQuery != null && searchQuery.isNotEmpty) {
       // Filtragem por prefixo do numeroTombamento
       query = query
           .where('numeroTombamento', isGreaterThanOrEqualTo: searchQuery)
@@ -49,7 +55,9 @@ class TombamentoRepository {
     }
 
     // Ordenar pelo campo de filtro primeiro, se houver filtro de prefixo
-    if (searchQuery != null && searchQuery.isNotEmpty) {
+    if (rfidQuery != null && rfidQuery.isNotEmpty) {
+      query = query.orderBy('rfid');
+    } else if (searchQuery != null && searchQuery.isNotEmpty) {
       query = query.orderBy('numeroTombamento');
     } else {
       query = query.orderBy('dataRegistro', descending: true);

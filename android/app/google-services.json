@@ -7,12 +7,17 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:444574588981:android:230e3432bc0dd563a0917c",
+        "mobilesdk_app_id": "1:444574588981:android:a0cdd478da4fde19a0917c",
         "android_client_info": {
-          "package_name": "com.example.tombamentos"
+          "package_name": "br.com.tombamentos.gabrielsilva"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "444574588981-eutra90s472ffdvdo7vqk2q9cu94mvg2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAgr70F7xsJySdaVE0ulkdsYTDAmL4Kwb8"
@@ -20,7 +25,41 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "444574588981-eutra90s472ffdvdo7vqk2q9cu94mvg2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:444574588981:android:230e3432bc0dd563a0917c",
+        "android_client_info": {
+          "package_name": "com.example.tombamentos"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "444574588981-eutra90s472ffdvdo7vqk2q9cu94mvg2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgr70F7xsJySdaVE0ulkdsYTDAmL4Kwb8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "444574588981-eutra90s472ffdvdo7vqk2q9cu94mvg2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

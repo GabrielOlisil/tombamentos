@@ -16,6 +16,7 @@ class AmbienteDetailsController extends GetxController {
   final int _limit = 15;
 
   var searchQuery = ''.obs;
+  var rfidQuery = ''.obs;
   var selectedCategoriaId = RxnString();
 
   AmbienteDetailsController({required this.ambienteId});
@@ -28,6 +29,14 @@ class AmbienteDetailsController extends GetxController {
 
   void setSearchQuery(String query) {
     searchQuery.value = query;
+    rfidQuery.value = '';
+    _resetPagination();
+    fetchTombamentos();
+  }
+
+  void setRfidQuery(String query) {
+    rfidQuery.value = query;
+    searchQuery.value = '';
     _resetPagination();
     fetchTombamentos();
   }
@@ -56,6 +65,7 @@ class AmbienteDetailsController extends GetxController {
         lastDocument: isNextPage ? _lastDocument : null,
         limit: _limit,
         searchQuery: searchQuery.value.trim(),
+        rfidQuery: rfidQuery.value.trim(),
         categoriaId: selectedCategoriaId.value,
       );
 
@@ -80,12 +90,13 @@ class AmbienteDetailsController extends GetxController {
     }
   }
 
-  Future<void> addTombamento(String numeroTombamento, String categoriaId) async {
+  Future<void> addTombamento(String numeroTombamento, String categoriaId, {String? rfid}) async {
     try {
       await _repository.addTombamento(TombamentoModel(
         numeroTombamento: numeroTombamento,
         categoriaId: categoriaId,
         ambienteId: ambienteId,
+        rfid: rfid,
       ));
       _resetPagination();
       await fetchTombamentos();
@@ -95,10 +106,11 @@ class AmbienteDetailsController extends GetxController {
     }
   }
 
-  Future<void> updateTombamento(TombamentoModel tombamento, String novoNumero, String novaCategoriaId) async {
+  Future<void> updateTombamento(TombamentoModel tombamento, String novoNumero, String novaCategoriaId, {String? novoRfid}) async {
     try {
       tombamento.numeroTombamento = novoNumero;
       tombamento.categoriaId = novaCategoriaId;
+      tombamento.rfid = novoRfid;
       await _repository.updateTombamento(tombamento);
       _resetPagination();
       await fetchTombamentos();
